@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "gw-fno"
+version = "0.1.0"
+description = "Fast gravitational wave parameter estimation via FNO surrogate and conformal prediction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "FlashyFlash3011" }]
+
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "h5py>=3.9",
+    "hydra-core>=1.3.0",
+    "omegaconf>=2.3",
+]
+
+[project.optional-dependencies]
+gw = [
+    "pycbc>=2.4",
+    "gwpy>=3.0",
+    "corner>=2.2",
+    "ligo.skymap>=2.0",
+    "huggingface-hub>=0.22",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+gw-fetch-psds    = "scripts.fetch_psds:main"
+gw-generate      = "scripts.generate_dataset:main"
+gw-train         = "scripts.train:main"
+gw-calibrate     = "scripts.calibrate:main"
+gw-infer         = "scripts.infer:main"
+gw-evaluate      = "scripts.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gw_fno*", "scripts*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
