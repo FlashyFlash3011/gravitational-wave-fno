@@ -9,7 +9,7 @@ min_lr: 1e-6
 early_stopping_patience: 30
 early_stopping_min_delta: 1e-5
 
-# Mixed precision: "bf16" (ROCm recommended), "fp16", or "none"
+# Mixed precision: "bf16" (ROCm 7.2 recommended), "fp16", or "none"
 amp_dtype: bf16
 
 checkpoint_dir: checkpoints
