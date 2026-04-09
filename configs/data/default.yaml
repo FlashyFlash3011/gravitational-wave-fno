@@ -1,0 +1,12 @@
+hdf5_path: data/bbh_dataset.h5
+norm_stats_path: data/norm_stats.npz
+psd_path: checkpoints/psds.npz
+
+sample_rate: 4096
+segment_duration: 4.0
+n_samples: 16384      # time samples per event (4s × 4096 Hz)
+detectors: [H1, L1]
+
+batch_size: 64
+num_workers: 4
+pin_memory: true

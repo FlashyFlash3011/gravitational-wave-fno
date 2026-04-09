@@ -1,0 +1,8 @@
+in_channels: 2
+fno_hidden: 128
+fno_layers: 6
+fno_modes: 64
+n_heads: 8
+latent_dim: 512
+n_params: 9
+gradient_checkpointing: false
