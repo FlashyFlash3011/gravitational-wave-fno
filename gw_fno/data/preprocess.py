@@ -64,7 +64,10 @@ def bandpass(
         Filtered array with the same shape as *strain*.
     """
     nyq = sample_rate / 2.0
-    sos = butter(order, [low_hz / nyq, high_hz / nyq], btype="bandpass", output="sos")
+    # Clamp to avoid Wn=1.0 (Nyquist), which scipy rejects
+    wn_low = max(low_hz / nyq, 1e-6)
+    wn_high = min(high_hz / nyq, 1.0 - 1e-6)
+    sos = butter(order, [wn_low, wn_high], btype="bandpass", output="sos")
     return sosfiltfilt(sos, strain, axis=-1).astype(strain.dtype)
 
 
